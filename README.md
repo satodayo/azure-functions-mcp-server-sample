@@ -26,8 +26,26 @@ Dev Container が起動すると、自動的に以下が実行されます：
 
 ### ローカル環境で実行する場合
 
+1. `local.settings.json` ファイルを作成します：
+
 ```bash
 cd mcp-server
+```
+
+`local.settings.json` を以下の内容で作成：
+```json
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated"
+  }
+}
+```
+
+2. プロジェクトをビルドして実行：
+
+```bash
 dotnet restore
 dotnet build
 func start
@@ -43,7 +61,8 @@ azure-functions-dotnet/
 │   ├── Program.cs          # アプリケーションエントリポイント
 │   ├── TourDeAzureTrigger.cs   # MCP ツール実装
 │   ├── mcp-server.csproj   # プロジェクトファイル
-│   └── host.json           # Functions ホスト設定
+│   ├── host.json           # Functions ホスト設定
+│   └── local.settings.json # ローカル開発設定（要作成）
 └── README.md
 ```
 
@@ -90,6 +109,8 @@ dotnet build
 cd mcp-server
 func start
 ```
+
+**注意**: 初回実行時は `local.settings.json` ファイルが必要です。上記のセットアップセクションを参照してください。
 
 ローカルストレージエミュレータ（Azurite）が自動的に起動します：
 - Blob: http://localhost:10000
